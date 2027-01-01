@@ -23,6 +23,8 @@ int main(){
     int Snowball1_falling_speed = 10;
     int Snowball2_falling_speed = 8;
 
+    int Lives = 3;
+
     SetTargetFPS(60);
     while (!WindowShouldClose()){
         // Controls
@@ -49,20 +51,41 @@ int main(){
             Snowball2.x = rand() % SCREENWIDTH;
             Snowball2_falling_speed = rand() % 5 + 9;
         }
+
+        if(Cookieposition.x >= SCREENWIDTH - 50){
+            Cookieposition.x = SCREENWIDTH - 50;
+        }
+        else if (Cookieposition.x <= 50){
+            Cookieposition.x = 50;
+        }
         
         // Drawing Mechanic
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
         DrawText("Avoid the Snowballs!", 20, 50, 30, BLACK);
+        DrawText(TextFormat("Lives: %d", Lives), 20, 20, 30, BLACK);
 
         // Bottom land & foliage
         DrawRectangle(0, SCREENHEIGHT - 120, 600, 120, WHITE);
         DrawRectangle(0, SCREENHEIGHT - 90, 600, 120, BROWN);
         // Tree1
         DrawRectangle(50, SCREENHEIGHT - 290, 40, 170, BROWN);
-        // DrawTriangle((Vector2){400, 400}, (Vector2){300, 673}, (Vector2){500, 673}, DARKGREEN);
+        DrawTriangle((Vector2){70, 400}, (Vector2){-30, 520}, (Vector2){170, 520}, DARKGREEN);
+        DrawTriangle((Vector2){70, 320}, (Vector2){-30, 440}, (Vector2){170, 440}, DARKGREEN);
+        DrawTriangle((Vector2){70, 240}, (Vector2){-30, 360}, (Vector2){170, 360}, DARKGREEN);
+
+        // Tree2
+        DrawRectangle(350, SCREENHEIGHT - 290, 40, 170, BROWN);
+        DrawTriangle((Vector2){370, 450}, (Vector2){270, 570}, (Vector2){470, 570}, DARKGREEN);
+        DrawTriangle((Vector2){370, 370}, (Vector2){270, 490}, (Vector2){470, 490}, DARKGREEN);
+        DrawTriangle((Vector2){370, 290}, (Vector2){270, 410}, (Vector2){470, 410}, DARKGREEN);
         
+        // Tree3
+        DrawRectangle(550, SCREENHEIGHT - 290, 40, 170, BROWN);
+        DrawTriangle((Vector2){570, 400}, (Vector2){470, 520}, (Vector2){670, 520}, DARKGREEN);
+        DrawTriangle((Vector2){570, 320}, (Vector2){470, 440}, (Vector2){670, 440}, DARKGREEN);
+        DrawTriangle((Vector2){570, 240}, (Vector2){470, 360}, (Vector2){670, 360}, DARKGREEN);
         
         // Player cookie and snowballs
         DrawTexturePro(cookieplayer, (Rectangle) {0, 0, cookieplayer.width, cookieplayer.height}, (Rectangle){Cookieposition.x, Cookieposition.y, 100, 100}, (Vector2){50, 50}, cookie_rotation,WHITE);
