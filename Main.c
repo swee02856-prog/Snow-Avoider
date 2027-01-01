@@ -9,8 +9,10 @@ int main(){
     InitWindow(SCREENWIDTH, SCREENHEIGHT, "c holiday game");
 
     Texture2D cookieplayer = LoadTexture("assets/cookie.png");
+    Texture2D SantaSleighTexture = LoadTexture("assets/santasleigh.png");
 
-    Vector2 Cookieposition = {(float)SCREENWIDTH/2, (float)SCREENHEIGHT/2 + 240};
+    Vector2 Cookieposition = {SCREENWIDTH/2, SCREENHEIGHT/2 + 240};
+    Rectangle CookieRect = {Cookieposition.x - 50, Cookieposition.y - 50, 70, 70};
 
     Rectangle Snowball1 = {380, 0, 60, 60};
 
@@ -25,8 +27,11 @@ int main(){
 
     int Lives = 3;
 
+    float Time = 0.0f;
+
     SetTargetFPS(60);
     while (!WindowShouldClose()){
+        Time += GetFrameTime();
         // Controls
         if (IsKeyDown(KEY_D)) {
             Cookieposition.x += Speed;
@@ -51,12 +56,30 @@ int main(){
             Snowball2.x = rand() % SCREENWIDTH;
             Snowball2_falling_speed = rand() % 5 + 9;
         }
-
+        
+        // Border
         if(Cookieposition.x >= SCREENWIDTH - 50){
             Cookieposition.x = SCREENWIDTH - 50;
         }
         else if (Cookieposition.x <= 50){
             Cookieposition.x = 50;
+        }
+        // Update cookie collision rect
+        CookieRect.x = Cookieposition.x - 50;
+        CookieRect.y = Cookieposition.y - 50;
+
+        // Snowball collision detection
+        if(CheckCollisionRecs(CookieRect, Snowball1)){
+            Lives--;
+            Snowball1.y = -Snowball1.height;
+            Snowball1.x = rand() % SCREENWIDTH;
+            Snowball1_falling_speed = rand() % 5 + 9;
+        }
+        if(CheckCollisionRecs(CookieRect, Snowball2)){
+            Lives--;
+            Snowball2.y = -Snowball2.height;
+            Snowball2.x = rand() % SCREENWIDTH;
+            Snowball2_falling_speed = rand() % 5 + 9;
         }
         
         // Drawing Mechanic
@@ -65,6 +88,8 @@ int main(){
 
         DrawText("Avoid the Snowballs!", 20, 50, 30, BLACK);
         DrawText(TextFormat("Lives: %d", Lives), 20, 20, 30, BLACK);
+        DrawText(TextFormat("Score: %.2f", Time), 20, 80, 30, BLACK);
+        DrawFPS(20, 110);
 
         // Bottom land & foliage
         DrawRectangle(0, SCREENHEIGHT - 120, 600, 120, WHITE);
