@@ -9,7 +9,7 @@ int main(){
     InitWindow(SCREENWIDTH, SCREENHEIGHT, "c holiday game");
 
     Texture2D cookieplayer = LoadTexture("assets/cookie.png");
-    Texture2D SantaSleighTexture = LoadTexture("assets/santasleigh.png");
+    Texture2D hearttexture = LoadTexture("assets/heart.png");
 
     Vector2 Cookieposition = {SCREENWIDTH/2, SCREENHEIGHT/2 + 240};
     Rectangle CookieRect = {Cookieposition.x - 50, Cookieposition.y - 50, 70, 70};
@@ -116,6 +116,10 @@ int main(){
         DrawTexturePro(cookieplayer, (Rectangle) {0, 0, cookieplayer.width, cookieplayer.height}, (Rectangle){Cookieposition.x, Cookieposition.y, 100, 100}, (Vector2){50, 50}, cookie_rotation,WHITE);
         DrawCircle(Snowball1.x, Snowball1.y, 30, WHITE);
         DrawCircle(Snowball2.x, Snowball2.y, 30, WHITE);
+
+        for(int life = 0; life < Lives; life++){
+            DrawTextureEx(hearttexture, (Vector2){20 + life * 40, 150}, 0.0f, 0.05f, WHITE);
+        }
 
         EndDrawing();
     }
