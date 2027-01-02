@@ -94,6 +94,7 @@ int main(){
                 if (IsKeyPressed(KEY_R)){
                     GameStart = true;
                     Lives = 3;
+                    Time = 0.00f;
                     Snowball1.y = 0;
                     Snowball2.y = 0;
                     Chocolate.y = 0;
@@ -105,6 +106,11 @@ int main(){
                 continue;
             }
             else {
+
+                if(IsKeyPressed(KEY_TAB)){
+                    GameSettings = true;
+                }
+
                 // Player Controls
                 if (IsKeyDown(KEY_D)) {
                     Cookieposition.x += Speed;
